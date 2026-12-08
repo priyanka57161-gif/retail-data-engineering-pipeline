@@ -13,6 +13,12 @@ df = spark.read.csv(
 
 cleaned_df = df.dropDuplicates().dropna()
 
+cleaned_df = cleaned_df.withColumn(
+    "quantity", col("quantity").cast("double")
+).withColumn(
+    "unit_price", col("unit_price").cast("double")
+)
+
 cleaned_df = cleaned_df.filter(
     (col("quantity") > 0) &
     (col("unit_price") > 0)
