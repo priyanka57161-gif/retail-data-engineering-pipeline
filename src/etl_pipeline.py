@@ -11,10 +11,15 @@ def extract_data():
 
 def transform_data(df):
     df = df.drop_duplicates()
-    df = df.dropna()
 
-    df["quantity"] = pd.to_numeric(df["quantity"])
-    df["unit_price"] = pd.to_numeric(df["unit_price"])
+    df["quantity"] = pd.to_numeric(
+        df["quantity"], errors="coerce"
+    )
+    df["unit_price"] = pd.to_numeric(
+        df["unit_price"], errors="coerce"
+    )
+
+    df = df.dropna()
 
     df = df[
         (df["quantity"] > 0) &
@@ -42,3 +47,4 @@ def run_pipeline():
 
 if __name__ == "__main__":
     run_pipeline()
+    
