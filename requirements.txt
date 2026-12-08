@@ -2,4 +2,4 @@ pandas
 pyspark
 pytest
 apache-airflow
-snowflake-connector-python
+
