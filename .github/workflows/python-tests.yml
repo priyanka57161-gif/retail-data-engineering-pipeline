@@ -1,3 +1,5 @@
+
+
 name: Retail ETL Tests
 
 on:
@@ -5,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  python-tests:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,8 +19,28 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: pip install pandas pytest
 
-      - name: Run tests
+      - name: Run ETL tests
         run: python -m pytest tests/ -v
+
+  airflow-dag-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Apache Airflow
+        run: |
+          pip install "apache-airflow==3.1.0" "apache-airflow-providers-standard" \
+  --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.1.0/constraints-3.11.txt"
+      - name: Validate Airflow DAG
+        run: |
+          python -c "from airflow.models import DagBag; bag = DagBag(dag_folder='dags', include_examples=False); print(bag.import_errors); assert not bag.import_errors, 'DAG import failed'; assert 'retail_etl_pipeline' in bag.dags; print('Airflow DAG validation passed')"
