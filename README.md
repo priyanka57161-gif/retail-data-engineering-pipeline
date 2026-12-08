@@ -2,63 +2,70 @@
 # Retail Data Engineering Pipeline
 
 ## Project Overview
-An end-to-end retail data engineering project that demonstrates data ingestion, ETL processing, data validation, SQL transformations, and automated testing.
+An end-to-end retail data engineering project using Python, SQL, PySpark, and Apache Airflow to process, clean, validate, and analyze retail sales data.
 
 ## Technologies Used
 - Python
+- Pandas
 - SQL
 - PySpark
 - Apache Airflow
-- Snowflake
-- Pandas
 - Pytest
 - Git and GitHub Actions
 
-## Key Features
-- Retail sales data ingestion from CSV files
+## Project Features
+- CSV data ingestion
 - Data cleaning and transformation
 - Duplicate and missing-value removal
 - Data quality validation
-- Sales calculations and aggregations
+- Sales calculations
 - PySpark data processing
 - SQL-based sales analysis
-- Apache Airflow workflow orchestration
-- Snowflake table creation
-- Automated unit testing with GitHub Actions
+- Airflow workflow orchestration
+- Automated unit testing
 
 ## Project Structure
 
 ```text
 retail-data-engineering-pipeline/
+├── .github/
+│   └── workflows/
+├── dags/
+│   └── retail_etl_dag.py
 ├── data/
 │   └── raw_sales.csv
+├── output/
+├── sql/
+│   └── sales_transformations.sql
 ├── src/
 │   ├── etl_pipeline.py
 │   ├── data_validation.py
 │   ├── pyspark_processing.py
 │   └── snowflake_loader.py
-├── sql/
-│   └── sales_transformations.sql
-├── dags/
-│   └── retail_etl_dag.py
 ├── tests/
 │   └── test_etl_pipeline.py
-├── requirements.txt
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ## ETL Workflow
-1. Extract retail sales data from CSV.
-2. Clean and transform the data using Python.
+
+1. Extract retail sales data from CSV files.
+2. Clean and transform data using Python and Pandas.
 3. Validate data quality.
-4. Perform SQL transformations and sales analysis.
-5. Process data using PySpark.
-6. Orchestrate ETL tasks using Apache Airflow.
-7. Prepare Snowflake table for data loading.
-8. Run automated unit tests.
+4. Calculate total sales.
+5. Process sales data using PySpark.
+6. Perform SQL-based sales analysis.
+7. Orchestrate tasks using Apache Airflow.
+8. Run automated tests using Pytest.
+
+## SQL Analysis
+- Product-wise sales analysis
+- Daily revenue analysis
+- Total quantity sold
 
 ## Testing
-Automated unit tests are configured using GitHub Actions.
+Unit tests are written using Pytest to verify duplicate removal and sales calculations.
 
 ## Project Objective
-To demonstrate practical data engineering concepts, including ETL pipeline development, data processing, data validation, workflow orchestration, and database integration.
+To demonstrate practical data engineering skills through data ingestion, ETL processing, data validation, distributed data processing, SQL analysis, workflow orchestration, and automated testing.
