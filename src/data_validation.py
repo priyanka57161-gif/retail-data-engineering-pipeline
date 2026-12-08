@@ -1,4 +1,6 @@
+
 import pandas as pd
+
 
 def validate_data(file_path):
     df = pd.read_csv(file_path)
@@ -21,3 +23,4 @@ def validate_data(file_path):
 
 if __name__ == "__main__":
     validate_data("output/cleaned_sales.csv")
+    
